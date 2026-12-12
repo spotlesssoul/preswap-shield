@@ -1,0 +1,1 @@
+{"description":"Pre-swap Solana token safety checker powered by CoinGecko and GeckoTerminal data","engines":{"node":">=18"},"name":"preswap-shield","private":true,"scripts":{"start":"node server.mjs","test":"node --test"},"type":"module","version":"1.0.0"}

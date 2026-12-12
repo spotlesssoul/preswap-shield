@@ -1,0 +1,20 @@
+# Render Blueprint for the free hosted demo.
+# Zero dependencies: no build step, just start the Node server.
+# PORT is injected by Render; HOST must be 0.0.0.0 to be reachable.
+services:
+  - type: web
+    name: preswap-shield
+    runtime: node
+    plan: free
+    buildCommand: ""
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: NODE_VERSION
+        value: "20"
+      # Optional free CoinGecko Demo/Analyst key. Set it in the Render
+      # dashboard if available; never commit a real key to this repo.
+      - key: COINGECKO_API_KEY
+        sync: false

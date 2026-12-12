@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PreSwap Shield — Check a Solana token before you swap</title>
+  <meta name="description" content="Free pre-swap safety check for Solana tokens using CoinGecko and GeckoTerminal data.">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="shield" aria-hidden="true">🛡️</span> PreSwap Shield</div>
+    <div class="powered">Data by CoinGecko &amp; GeckoTerminal</div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Check a Solana token <em>before</em> you swap into it.</h1>
+      <p class="sub">Paste a token address or search by name. We score market-structure risk —
+        liquidity, age, holders, honeypot flags, trading flow and volatility at the moment the
+        data is fetched — and show every reason behind the score. It is not a safety score and
+        not an investment-quality score. Free, no wallet connection, no transaction.</p>
+
+      <form id="check-form" autocomplete="off">
+        <label class="visually-hidden" for="query">Solana token address or coin name</label>
+        <input id="query" type="text" spellcheck="false"
+          placeholder="Paste a Solana token address, or search a coin name…">
+        <button type="submit" id="check-btn">Check token</button>
+        <ul id="suggestions" class="suggestions" hidden></ul>
+      </form>
+
+      <div class="examples">
+        <span>Try:</span>
+        <button type="button" class="chip" data-mint="EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v">USDC</button>
+        <button type="button" class="chip" data-mint="DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263">BONK</button>
+        <button type="button" class="chip" data-mint="9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump">Fartcoin</button>
+      </div>
+
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="result" hidden>
+      <div class="card verdict-card">
+        <div class="score-wrap">
+          <div id="score-ring" class="score-ring"><span id="score-num">–</span></div>
+          <div class="grade-line">Grade <strong id="grade">–</strong> · <span id="unknown-note"></span></div>
+          <p id="score-label" class="score-label"></p>
+          <p id="confidence-line" class="confidence-line"></p>
+          <p id="grade-cap-note" class="grade-cap-note" hidden></p>
+        </div>
+        <div class="verdict-text">
+          <h2 id="token-title">Token</h2>
+          <p id="token-meta" class="meta"></p>
+          <p id="verdict"></p>
+          <dl id="facts" class="facts"></dl>
+        </div>
+      </div>
+
+      <h3>Why this score?</h3>
+      <div id="signals" class="signals"></div>
+
+      <h3>Most active pools (24h volume)</h3>
+      <div class="card table-card">
+        <table>
+          <thead><tr><th>Pool</th><th>DEX</th><th>Liquidity</th><th>Volume 24h</th><th>Age</th></tr></thead>
+          <tbody id="pools"></tbody>
+        </table>
+      </div>
+
+      <p class="disclaimer">PreSwap Shield is an information tool, not financial advice and not a
+        safety guarantee. Scores use tracked market data only; contract-level risks (mint/freeze
+        authority, hidden tax, proxy upgrades) are not checked here. Always verify the mint
+        address from an official source before swapping. Data by CoinGecko &amp; GeckoTerminal,
+        fetched <span id="checked-at"></span>.</p>
+    </section>
+
+    <section class="how">
+      <h3>How it works</h3>
+      <ol>
+        <li><strong>Identify</strong> — CoinGecko search resolves names; GeckoTerminal confirms the Solana token and its pools.</li>
+        <li><strong>Measure</strong> — liquidity depth and concentration, pool age, holders, developer holding, honeypot flag, buy/sell flow, turnover and price violence.</li>
+        <li><strong>Explain</strong> — every deduction is listed. Missing data is labelled unknown and costs points; it is never treated as safe. A separate confidence score shows how complete the data was, and grade A is capped when critical data is unknown or the price is moving violently.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>Built for the Superteam Earn Long Tail hackathon · Consumer Apps track · Powered by CoinGecko &amp; Solana</footer>
+  <script src="/app.js"></script>
+</body>
+</html>
