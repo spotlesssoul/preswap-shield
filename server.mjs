@@ -149,7 +149,7 @@ async function handleCheck(res, address) {
   });
 }
 
-const server = createServer(async (req, res) => {
+export default async function handler(req, res) {
   const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
 
   try {
@@ -203,8 +203,12 @@ const server = createServer(async (req, res) => {
     res.writeHead(404, { 'content-type': 'text/plain' });
     return res.end('Not found');
   }
-});
+}
 
-server.listen(PORT, HOST, () => {
-  console.log(`PreSwap Shield listening on http://${HOST}:${PORT}`);
-});
+// Only listen when run directly (node server.mjs). On Vercel, the api/*.mjs
+// functions import this handler instead; no port is bound there.
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+  createServer(handler).listen(PORT, HOST, () => {
+    console.log(`PreSwap Shield listening on http://${HOST}:${PORT}`);
+  });
+}

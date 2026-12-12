@@ -29,7 +29,7 @@ The server loads `.env` when present; real environment variables take
 precedence, which is what hosted platforms inject. The API key, if provided,
 stays server-side and is never sent to the browser.
 
-### Hosted demo (e.g. Render free tier)
+### Hosted demo (Vercel free tier, or any Node host)
 
 - Build command: none (zero dependencies). Start command: `npm start`.
 - Environment: `HOST=0.0.0.0`, `PORT` injected by the platform, optional
