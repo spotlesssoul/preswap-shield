@@ -2,6 +2,8 @@
 
 **Check a Solana token before you swap into it.**
 
+**Live demo:** https://preswap-shield.vercel.app
+
 PreSwap Shield is a free consumer safety checker for Solana tokens, built for the
 Superteam Earn **Long Tail hackathon — Consumer Apps** track. Paste a token mint
 address (or search by coin name) and get a 0–100 **market-structure risk score
